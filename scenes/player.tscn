@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dcyawds43qoat"]
+
+[ext_resource type="Texture2D" uid="uid://bfa3buax6e87x" path="res://icon.svg" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://b45gtapxg4x35" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(104, 103)
+
+[node name="Player" type="CharacterBody2D" unique_id=310024248]
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1125948083]
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1444348176]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1326889371]
+offset = Vector2(340, 0)
+limit_top = 0
+limit_bottom = 640
