@@ -9,9 +9,9 @@ const SPAWN_AHEAD = 1500.0
 const GAP_Y_MIN = 205.0
 const GAP_Y_MAX = 435.0
 
-const CHIMNEY_CHANCE = 0.6
+const CHIMNEY_CHANCE = 0.08
 
-const GIFT_CHANCE = 0.8   # chance per gap between icicles
+const GIFT_CHANCE = 0.35   # chance per gap between icicles
 const GIFT_Y_MIN = 180.0
 const GIFT_Y_MAX = 460.0
 
