@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://del2vmnbybe6x"]
+
+[ext_resource type="Script" uid="uid://c2rd0mknq3bia" path="res://scripts/chymney.gd" id="1_qwlwe"]
+[ext_resource type="Texture2D" uid="uid://ksom0sb6uu2c" path="res://assets/Icicle.png" id="2_qwlwe"]
+[ext_resource type="Texture2D" uid="uid://ckxtultsuel8k" path="res://assets/Log.png" id="3_qwlwe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
+size = Vector2(52, 392)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa3pj"]
+size = Vector2(10, 200)
+
+[node name="Icicles" type="Node2D" unique_id=1401251786]
+script = ExtResource("1_qwlwe")
+
+[node name="TopIcicle" type="StaticBody2D" parent="." unique_id=367166227]
+position = Vector2(0, -320)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopIcicle" unique_id=1465183239]
+scale = Vector2(1.3, 1.1)
+texture = ExtResource("2_qwlwe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopIcicle" unique_id=884148112]
+position = Vector2(5, -4)
+shape = SubResource("RectangleShape2D_cekun")
+
+[node name="BottomIcicle" type="StaticBody2D" parent="." unique_id=1623824372]
+position = Vector2(0, 320)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomIcicle" unique_id=1882246612]
+scale = Vector2(0.4, 0.6)
+texture = ExtResource("3_qwlwe")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomIcicle" unique_id=891309926]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_cekun")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=1081871839]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=2075111515]
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="RequirementInfo" type="Label" parent="." unique_id=1358468554]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -11.0
+offset_right = 88.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.5764706, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Need 1 gifts"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]

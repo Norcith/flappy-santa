@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cucxmsetnpor2"]
+
+[ext_resource type="Script" uid="uid://b56g2x7c30424" path="res://scripts/gift.gd" id="1_olhi4"]
+[ext_resource type="Texture2D" uid="uid://ypoxhjbdohdm" path="res://assets/present1.png" id="2_olhi4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
+size = Vector2(45, 46)
+
+[node name="Gift" type="Area2D" unique_id=1235908400]
+script = ExtResource("1_olhi4")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=171147807]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=479787386]
+scale = Vector2(4, 4)
+texture = ExtResource("2_olhi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=275751584]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_cekun")
